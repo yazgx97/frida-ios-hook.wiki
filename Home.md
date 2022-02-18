@@ -76,4 +76,22 @@ Patch
 Json
 ```./ioshook --hexbyte-scan scan --file AppStore.ipa --task hexbytescan-tasks/task.json```
 
-10. 
+10. Static Analysis Application
+
+```./ioshook -n 'App Store' -m app-static```
+
+11. Bypass Jailbreak Detection
+
+```./ioshook -p com.apple.appstore -m bypass-jb```
+
+12. Bypass SSL Pinning
+
+```./ioshook -p com.apple.appstore -m bypass-ssl```
+
+13. Intercept URLRequest in App
+
+```./ioshook -n 'App Store' -m i-url-req```
+
+14. Intercept Crypto in App
+
+```./ioshook -p com.apple.appstore -m i-crypto```
