@@ -74,7 +74,7 @@ Patch
 ```./ioshook --hexbyte-scan scan --file AppStore.ipa --address 0x184dfc 1F2003D5 0x1```
 
 Json
-```./ioshook --hexbyte-scan scan --file AppStore.ipa --task hexbytescan-tasks/task.json```
+```./ioshook --hexbyte-scan json --file AppStore.ipa --task hexbytescan-tasks/task.json```
 
 10. Static Analysis Application
 
