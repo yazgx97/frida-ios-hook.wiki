@@ -63,7 +63,7 @@ Or
 
 8. Dump memory of Application
 
-```./ioshook -n 'App Store' --dump-memory --strings```
+```./ioshook -n 'App Store' --dump-memory --string```
 
 9. HexByte Scan IPA
 
