@@ -1,6 +1,6 @@
 Welcome to the frida-ios-hook wiki!
 
-### Install
+## Install
 
 ```
 	[+] Latest version
@@ -9,14 +9,19 @@ Welcome to the frida-ios-hook wiki!
 		
 	[+] Develop version
 	
-		1. git clone https://github.com/noobpk/frida-ios-hook
-		2. cd frida-ios-hook/frida-ios-hook
-		3. chmod +x ioshook
-		4. ./ioshook --help(-h)
-		5. rebellion :))
+		git clone -b dev https://github.com/noobpk/frida-ios-hook
 ```
 
-### Usage
+## Build 
+
+```
+1. cd frida-ios-hook/
+2. pip3 install -r requirements.txt
+3. python3 setup.py
+4. cd frida-ios-hook
+```
+
+### Usage for Darwin / Linux
 ```
 Application: Apple AppStore
 Identifier: com.apple.appstore
@@ -95,3 +100,7 @@ Json
 14. Intercept Crypto in App
 
 ```./ioshook -p com.apple.appstore -m i-crypto```
+
+### Usage for Windows
+
+With windows you use the same options as Darwin / Linux but use the command `python3 ioshook.py + options`
