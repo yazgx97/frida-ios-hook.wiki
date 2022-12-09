@@ -76,7 +76,7 @@ Scan
 ```./ioshook --hexbyte-scan scan --file AppStore.ipa --pattern E103??AA????E0```
 
 Patch
-```./ioshook --hexbyte-scan patch --file AppStore.ipa --address 0x184dfc 1F2003D5 0x1```
+```./ioshook --hexbyte-scan patch --file AppStore.ipa --address 0x184dfc,1F2003D5,0x1```
 
 Json
 ```./ioshook --hexbyte-scan json --file AppStore.ipa --task hexbytescan-tasks/task.json```
