@@ -1,106 +1,136 @@
-Welcome to the frida-ios-hook wiki!
+## frida-ios-hook wiki
 
-## Install
-
+### Install
 ```
-	[+] Latest version
-	
-		https://github.com/noobpk/frida-ios-hook/releases
-		
-	[+] Develop version
-	
-		git clone -b dev https://github.com/noobpk/frida-ios-hook
+# Latest release
+https://github.com/noobpk/frida-ios-hook/releases
+
+# Development version
+git clone -b dev https://github.com/noobpk/frida-ios-hook
 ```
 
-## Build 
-
+### Build
 ```
-1. cd frida-ios-hook/
-2. pip3 install -r requirements.txt
-3. python3 setup.py
-4. cd frida-ios-hook
-```
-
-### Usage for Darwin / Linux
-```
-Application: Apple AppStore
-Identifier: com.apple.appstore
-Name: AppStore
+cd frida-ios-hook/
+pip3 install -r requirements.txt
+python3 setup.py
+cd frida-ios-hook
 ```
 
-1. List All Devices
+### Spawn/Attach App with Script
+```
+./ioshook -p com.apple.AppStore -s trace_class.js
+./ioshook -n 'App Store' -s trace_class.js
+```
 
-```./ioshook --list-devices```
+### Quick Methods
+Attach to App Store and run static analysis
+```
+./ioshook -n 'App Store' -m app-static
+```
 
-2. List The Installed apps
+Spawn App Store and bypass jailbreak detection
+```
+./ioshook -p com.apple.AppStore -m bypass-jb
+```
 
-```./ioshook --list-apps```
+Spawn App Store and bypass SSL pinning
+```
+./ioshook -p com.apple.AppStore -m bypass-ssl
+```
 
-3. List Info of Apps on Itunes
+Attach to App Store and intercept URL request
+```
+./ioshook -n 'App Store' -m i-url-req
+```
 
-```./ioshook --list-appinfo```
+Spawn App Store and intercept crypto operations
+```
+./ioshook -p com.apple.AppStore -m i-crypto
+```
 
-```list()```
+### Dump Decrypt IPA
+```
+./ioshook -p com.apple.AppStore -d -o App_dump_name
+./ioshook -n 'App Store' -d -o App_dump_name
+./ioshook -p com.apple.AppStore -d --network 192.168.1.100:22
+./ioshook -n 'App Store' -d --local
+```
 
-4. List All Scripts
+### Dump Memory
+Dump memory of running application (e.g. --string)
 
-```./ioshook --list-scripts```
+```
+./ioshook -n 'App Store' --dump-memory --string
+```
 
-5. Show system log of device
+### HexByte Scan IPA
+Scan/patch IPA file for hex pattern (e.g. E103??AA????E0)
 
-```./ioshook --logcat```
+```
+./ioshook --hexbyte-scan scan --file AppStore.ipa --pattern E103??AA????E0
+./ioshook --hexbyte-scan json --file AppStore.ipa --task /hexbytescan-tasks/openssl_hook.json
+```
 
-6. Get the shell of connect device
+### SSH Shell (Network)
+Connect via network SSH (default port 22)
 
-Start Iproxy
-```iproxy 2222 22```
+```
+./ioshook --shell --network 192.168.1.100:22
+./ioshook --ssh --network 192.168.1.100
+```
 
-```./ioshook --shell```
+### SSH Shell (USB - Default)
+Connect via USB using iproxy (default if not specified)
 
-7. Dump decrypt IPA
+```
+./ioshook --shell
+./ioshook --shell --local
+```
 
-Start Iproxy
-```iproxy 2222 22```
+### SSH Port Forward (Network)
+Forward port from local to device (ssh -R)
 
-```./ioshook -p com.apple.appstore --dump```
-Or
-```./ioshook -n 'App Store' --dump```
+```
+./ioshook --ssh-port-forward 8080:8080 --network 192.168.1.100
+```
 
-8. Dump memory of Application
+### SSH Port Forward (USB)
+Forward port from local to device (ssh -R)
 
-```./ioshook -n 'App Store' --dump-memory --string```
+```
+./ioshook --ssh-port-forward 8080:8080 --local
+./ioshook --ssh-port-forward 8080:8080
+```
 
-9. HexByte Scan IPA
+### Information
+List all connected Frida devices
+```
+./ioshook --list-devices
+```
 
-Scan
-```./ioshook --hexbyte-scan scan --file AppStore.ipa --pattern E103??AA????E0```
+List all installed applications on device
+```
+./ioshook --list-apps
+```
 
-Patch
-```./ioshook --hexbyte-scan patch --file AppStore.ipa --address 0x184dfc,1F2003D5,0x1```
+List all available Frida scripts
+```
+./ioshook --list-scripts
+```
 
-Json
-```./ioshook --hexbyte-scan json --file AppStore.ipa --task hexbytescan-tasks/task.json```
+Show system log of device (idevicesyslog)
+```
+./ioshook --logcat
+```
 
-10. Static Analysis Application
+### More Help
+```
+./ioshook -h
+```
 
-```./ioshook -n 'App Store' -m app-static```
+### Frida Scripts
+[See Full Frida Scripts](https://github.com/noobpk/frida-ios-hook/tree/master/frida-ios-hook/frida-scripts)
 
-11. Bypass Jailbreak Detection
-
-```./ioshook -p com.apple.appstore -m bypass-jb```
-
-12. Bypass SSL Pinning
-
-```./ioshook -p com.apple.appstore -m bypass-ssl```
-
-13. Intercept URLRequest in App
-
-```./ioshook -n 'App Store' -m i-url-req```
-
-14. Intercept Crypto in App
-
-```./ioshook -p com.apple.appstore -m i-crypto```
-
-### Usage for Windows
-
-With windows you use the same options as Darwin / Linux but use the command `python3 ioshook.py + options`
+### Hexbytescan-Task
+[See Full Hexbytescan-Task](https://github.com/noobpk/frida-ios-hook/tree/master/frida-ios-hook/hexbytescan-tasks)
